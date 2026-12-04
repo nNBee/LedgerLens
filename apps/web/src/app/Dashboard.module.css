@@ -1,0 +1,20 @@
+.shell { max-width: 1320px; margin: 0 auto; padding: 2rem 2rem 4rem; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .35rem 0 1.25rem; }
+.headerCopy { min-width: 0; }
+.eyebrow { color: #006da7; text-transform: uppercase; letter-spacing: .075em; font-size: .76rem; font-weight: 600; margin: 0 0 .6rem; }
+.header h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; letter-spacing: -.025em; }
+.intro { color: #596a76; margin: .65rem 0 0; }
+.dashboard { display: grid; gap: 1.25rem; margin-top: 1.25rem; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 3px 14px rgb(31 57 72 / 4%); padding: 1.35rem; min-width: 0; }
+.panelHeading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.panelHeading h2 { margin: 0; font-size: 1.2rem; }
+.error button { color: var(--accent-dark); background: #fff; border: 1px solid #a7c9dc; border-radius: 7px; padding: .5rem .75rem; font-weight: 600; cursor: pointer; }
+.primaryRefresh { flex: none; max-width: 100%; min-height: 44px; padding: .6rem 1rem; border: 1px solid var(--accent-dark); border-radius: 7px; color: #fff; background: var(--accent-dark); font: inherit; font-weight: 600; white-space: normal; cursor: pointer; }
+.primaryRefresh:disabled { cursor: wait; opacity: .7; }
+.primaryRefresh:focus-visible, .error button:focus-visible { outline: 3px solid #005a89; outline-offset: 3px; }
+.state { color: var(--text-muted); }
+.empty { color: var(--text-muted); padding: .75rem 0; }
+.error { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; border-left: 4px solid #a82d2d; background: #fff7f6; padding: .8rem 1rem; color: #762525; }
+.error p { margin: 0; }
+.stale { border-left: 4px solid #a86a00; color: #654300; background: #fff9e9; padding: .6rem .8rem; }
+@media (max-width: 700px) { .shell { padding: 1.2rem .85rem 2rem; } .header { align-items: flex-start; flex-direction: column; } .primaryRefresh { align-self: stretch; } .panel { padding: 1rem; border-radius: 10px; } .panelHeading h2 { font-size: 1.08rem; } }

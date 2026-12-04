@@ -1,0 +1,6 @@
+.pill { box-sizing: border-box; display: inline-flex; align-items: center; max-width: 100%; min-width: 0; flex: none; padding: .25rem .65rem; border: 1px solid transparent; border-radius: 999px; font-size: .85rem; font-weight: 600; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
+.gray { border-color: #c7d0d6; background: #eef1f3; color: #35434c; }
+.blue { border-color: #83c5e2; background: #e6f5fc; color: #07577b; }
+.green { border-color: #84c598; background: #e8f6ec; color: #185b2c; }
+.amber { border-color: #d6b15c; background: #fff1c2; color: #684900; }
+.red { border-color: #d99a96; background: #fff0ef; color: #842222; }

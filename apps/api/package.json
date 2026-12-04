@@ -1,0 +1,20 @@
+{
+  "name": "@ledgerlens/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "test": "node --import tsx --test test/*.test.ts",
+    "build": "tsc",
+    "dev": "node --env-file-if-exists=../../.env --import tsx --watch src/server.ts",
+    "start": "node --env-file-if-exists=../../.env dist/server.js --serve-web"
+  },
+  "dependencies": {
+    "@ledgerlens/contracts": "workspace:*",
+    "@fastify/multipart": "10.1.3",
+    "@fastify/static": "8.3.0",
+    "fastify": "5.12.7",
+    "pdfjs-dist": "6.5.438",
+    "saxes": "6.0.0"
+  }
+}

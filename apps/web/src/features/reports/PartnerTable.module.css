@@ -1,0 +1,10 @@
+.scroll { overflow-x: auto; }
+.scrollHint { display: none; color: #596a76; font-size: .8rem; margin: 0 0 .5rem; }
+.table { border-collapse: collapse; width: 100%; min-width: 600px; }
+.table caption { text-align: left; color: #596a76; font-size: .86rem; padding: 0 0 .65rem; }
+.table th, .table td { border-bottom: 1px solid #e2e9ed; padding: .8rem .75rem; text-align: left; vertical-align: top; }
+.table thead th { color: #415562; font-size: .84rem; min-width: 145px; overflow-wrap: anywhere; }
+.table thead th:first-child { min-width: 120px; }
+.table tbody th { font-weight: 600; white-space: nowrap; }
+.table .amount { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 700px) { .scrollHint { display: block; } }

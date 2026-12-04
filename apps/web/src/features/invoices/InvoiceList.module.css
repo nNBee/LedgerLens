@@ -1,0 +1,24 @@
+.cards { display: grid; gap: 1rem; }
+.card { border: 1px solid #e1e8ec; border-radius: 10px; padding: 1rem; background: #fff; min-width: 0; }
+.failed { border-left: 4px solid #a82d2d; }
+.cardHead { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; min-width: 0; }
+.cardHead h3 { min-width: 0; margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.cardHead p { margin: .35rem 0 0; color: #536671; }
+.conversionBadge { flex: none; border: 1px solid #ccd9e0; background: #f2f7fa; border-radius: 999px; padding: .25rem .6rem; font-size: .78rem; white-space: nowrap; }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem 1.25rem; margin: 1rem 0; }
+.fields div { min-width: 0; }
+.fields dt { color: #596a76; font-size: .78rem; margin-bottom: .2rem; }
+.fields dd { margin: 0; overflow-wrap: anywhere; }
+.amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.details { border-top: 1px solid #e8edef; padding-top: .8rem; }
+.details summary { color: #005f92; cursor: pointer; font-weight: 600; width: fit-content; }
+.meta { color: #596a76; font-size: .82rem; overflow-wrap: anywhere; }
+.errorText { color: #842222; }
+.evidence { padding-left: 1.2rem; font-size: .82rem; overflow-wrap: anywhere; }
+.evidence li { margin: .4rem 0; }
+.pagination { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1rem; color: #526571; font-size: .9rem; }
+.pagination div { display: flex; gap: .5rem; }
+.pagination button { border: 1px solid #c7d4dc; background: #fff; color: #005f92; border-radius: 7px; padding: .5rem .75rem; cursor: pointer; }
+.pagination button:disabled { color: #788791; cursor: not-allowed; background: #f2f4f5; }
+@media (max-width: 680px) { .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } .card { padding: .85rem; } .pagination { align-items: flex-start; flex-direction: column; } }
+@media (max-width: 390px) { .fields { grid-template-columns: 1fr; } }

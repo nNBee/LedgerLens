@@ -1,0 +1,24 @@
+{
+  "name": "ledgerlens",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": "24.22.3"
+  },
+  "scripts": {
+    "check": "pnpm -r check",
+    "test": "pnpm --filter @ledgerlens/contracts build && pnpm --filter @ledgerlens/web test && pnpm --filter @ledgerlens/api test",
+    "build": "pnpm -r build",
+    "dev:api": "pnpm --filter @ledgerlens/contracts build && pnpm --filter @ledgerlens/api dev",
+    "dev:web": "pnpm --filter @ledgerlens/web dev",
+    "start": "pnpm --filter @ledgerlens/api start"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.4",
+    "pdfjs-dist": "6.5.438",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}

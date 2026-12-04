@@ -1,0 +1,4 @@
+.error { overflow-wrap: anywhere; }
+.error p { margin: .35rem 0; }
+.details { margin: .35rem 0; padding-left: 1.2rem; }
+.details li { margin: .25rem 0; }

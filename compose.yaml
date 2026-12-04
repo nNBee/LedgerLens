@@ -1,0 +1,39 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    image: ${LEDGERLENS_IMAGE:-ledgerlens:local}
+    init: true
+    ports:
+      - "${LEDGERLENS_HTTP_PORT:-8080}:3000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3000"
+      DATABASE_PATH: /data/ledgerlens.sqlite
+      IMPORT_STAGING_DIR: /data/import-staging
+      COMPANY_NAME: ${COMPANY_NAME:-}
+      COMPANY_TAX_ID: ${COMPANY_TAX_ID:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      OPENROUTER_PROVIDER: ${OPENROUTER_PROVIDER:-}
+      OPENROUTER_MAX_COMPLETION_TOKENS: ${OPENROUTER_MAX_COMPLETION_TOKENS:-8192}
+      OPENROUTER_REASONING_EFFORT: ${OPENROUTER_REASONING_EFFORT:-low}
+    volumes:
+      - app-data:/data
+    stop_grace_period: 180s
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 5s
+
+volumes:
+  app-data:
