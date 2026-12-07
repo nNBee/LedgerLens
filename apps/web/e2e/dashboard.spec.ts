@@ -5,6 +5,14 @@ const monthly = { months: [
   { month: "2026-02", incomingHuf: "0", outgoingHuf: "90071992547409931234" },
   { month: "2026-03", incomingHuf: "-500", outgoingHuf: "1500" },
 ] };
+const showcaseMonthly = { months: [
+  { month: "2026-01", incomingHuf: "1250000", outgoingHuf: "-820000" },
+  { month: "2026-02", incomingHuf: "0", outgoingHuf: "-575000" },
+  { month: "2026-03", incomingHuf: "1890000", outgoingHuf: "-1200000" },
+  { month: "2026-04", incomingHuf: "1450000", outgoingHuf: "-980000" },
+  { month: "2026-05", incomingHuf: "2100000", outgoingHuf: "-1440000" },
+  { month: "2026-06", incomingHuf: "1720000", outgoingHuf: "-1010000" },
+] };
 const partners = { partners: ["Northstar Trading Ltd. with a long name for narrow screens", "Beta Partner", "Gamma Partner", "Delta Partner"].map((displayName, i) => ({
   partnerId: `partner-${i}`, displayName, incomingHuf: `${i === 0 ? "900719925474099312345" : i * 100}`, outgoingHuf: `${i === 1 ? "-25" : i * 75}`,
 })) };
@@ -48,6 +56,58 @@ test("dashboard renders in approved order, retains exact values, and shows separ
   await expect(page.getByRole("button", { name: "Start upload" })).toBeVisible();
   const screenshots = process.env.SCREENSHOT_DIR;
   if (screenshots) await page.screenshot({ path: `${screenshots}/dashboard-wide.png`, fullPage: true });
+});
+
+test("portfolio screenshot uses curated synthetic dashboard data", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.route("**/api/reports/monthly", route => route.fulfill({ json: showcaseMonthly }));
+  await page.route("**/api/reports/partners", route => route.fulfill({ json: { partners: [
+    { partnerId: "demo-1", displayName: "Northstar Office Supplies", incomingHuf: "3200000", outgoingHuf: "-1100000" },
+    { partnerId: "demo-2", displayName: "Bluebird Consulting", incomingHuf: "2450000", outgoingHuf: "-3400000" },
+    { partnerId: "demo-3", displayName: "Cedar Logistics", incomingHuf: "2760000", outgoingHuf: "-1525000" },
+  ] } }));
+  await page.route("**/api/invoices?**", route => route.fulfill({ json: {
+    items: [
+      {
+        kind: "invoice", invoiceId: "11111111-1111-4111-8111-111111111111", recordedAt: "2026-06-18T10:00:00.000Z",
+        fields: {
+          invoiceNumber: "DEMO-2026-014", issuerName: "Northstar Office Supplies", issuerTaxId: "DEMO-ISSUER-001",
+          buyerName: "LedgerLens Demo Company", buyerTaxId: "DEMO-BUYER-001", issueDate: "2026-06-12",
+          performanceDate: "2026-06-12", dueDate: "2026-06-26", grossAmount: "1250.00", currency: "EUR",
+          direction: "incoming", partner: "Northstar Office Supplies",
+        },
+        conversion: { rate: "389.5", unit: "1", effectiveRateDate: "2026-06-11", grossHuf: "486875", reportingMonth: "2026-06", status: "converted" },
+        processing: { version: "demo-v1", model: "demo-model", provider: "demo-provider" },
+        evidence: [],
+      },
+      {
+        kind: "invoice", invoiceId: "22222222-2222-4222-8222-222222222222", recordedAt: "2026-06-17T10:00:00.000Z",
+        fields: {
+          invoiceNumber: "DEMO-2026-013", issuerName: "LedgerLens Demo Company", issuerTaxId: "DEMO-ISSUER-001",
+          buyerName: "Bluebird Consulting", buyerTaxId: "DEMO-BUYER-002", issueDate: "2026-06-10",
+          performanceDate: "2026-06-10", dueDate: "2026-06-24", grossAmount: "320000", currency: "HUF",
+          direction: "outgoing", partner: "Bluebird Consulting",
+        },
+        conversion: { rate: null, unit: null, effectiveRateDate: null, grossHuf: "-320000", reportingMonth: "2026-06", status: "not_applicable" },
+        processing: { version: "demo-v1", model: "demo-model", provider: "demo-provider" },
+        evidence: [],
+      },
+    ],
+    page: { limit: 20, offset: 0, total: 2, nextOffset: null },
+  } }));
+
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Invoices and reports" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Monthly overview" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Partner summary" })).toBeVisible();
+  await expect(page.getByRole("application", { name: "Monthly incoming and outgoing amounts" })).toBeVisible();
+  await expect(page.getByText("DEMO-2026-014")).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+
+  const screenshotDir = process.env.SCREENSHOT_DIR;
+  if (screenshotDir) {
+    await page.screenshot({ path: `${screenshotDir}/dashboard.png`, fullPage: true });
+  }
 });
 
 test("report error stays distinct from zero and retry recovers only its own source", async ({ page }) => {

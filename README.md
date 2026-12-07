@@ -4,6 +4,8 @@ LedgerLens is a self-hosted invoice processing and reporting app. Upload PDF inv
 
 > **Status:** Portfolio project. Invoice extraction is probabilistic and document layouts vary. Validation rejects unsupported or ambiguous results, but it does not guarantee correctness. Review imported records before relying on them for accounting.
 
+![LedgerLens dashboard showing invoice uploads, monthly and partner reports, and a sample invoice. All displayed data is synthetic.](docs/images/dashboard.png)
+
 ## Features
 
 - Upload and track batches of up to 100 PDF files, with per-file and total size limits.
